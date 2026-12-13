@@ -10,6 +10,7 @@ Fixes:
      mprj_io[1] SDO, mprj_io[2] SDI, mprj_io[3] CSB, mprj_io[4] SCK.
   5. Accelerometer AC coupling: C22 1 uF in series, R12/R13 100k bias to mid-supply
      at the ADC input (high-pass corner 3.2 Hz); sensor-side node renamed ACC_X.
+  7. Silkscreen logo "SenseEdge" renamed "SenseEdge2" (identifies a v1.1 board).
   6. J3 (2-pin header in series with the 3.3 V regulator output) replaced by a
      bridged solder jumper JP1 (cut to measure current).
 
@@ -250,6 +251,11 @@ silk("GND", (126.2, 87.2), 0.8); silk("3V3", (126.2, 89.74), 0.8)
 silk("SCK CSB", (138.4, 87.2), 0.8); silk("SDI SDO", (138.4, 89.74), 0.8)
 silk("BOOT", (160.5, 107.3), 0.75, 90)          # between SW2's pads
 silk("v1.1", (143.5, 87.6), 0.8)
+# board marking: "SenseEdge" logo text -> "SenseEdge2" so a v1.1 board is identifiable on sight
+logo = [d for d in b.GetDrawings() if d.GetClass() == "PCB_TEXT" and d.GetText() == "SenseEdge"]
+assert len(logo) == 1, len(logo)
+logo[0].SetText("SenseEdge2")
+log.append("silk SenseEdge -> SenseEdge2")
 for ref in ("R10", "R11", "R12", "R13", "C22", "SW2"):
     fp(ref).Reference().SetVisible(False)
 fp("C6").SetValue("CL05B332KA5VPNC")   # was blank; part per the v1.0 pick-and-place

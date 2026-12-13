@@ -7,6 +7,11 @@ authoritative design; the BOM, pick-and-place and fabrication files in
 `fab_v1.1/` are generated from it. v1.0 (the Altium-generated outputs in
 `gerbers/`, `drills/`, `assembly/`) had a crossed UART and no way to program
 either processor in circuit; see `PCB_AUDIT.md` for what changed and why.
+
+**How to tell the boards apart:** a v1.1 board reads **SenseEdge2** (bottom-left)
+and **v1.1** (next to J4) on the top silkscreen; a v1.0 board reads
+**SenseEdge** and has no J4 header.
+
 `senseedge.kicad_sch` and `schematic_connections.md` predate the layout and
 are **not** in sync with it (the schematic still shows an ADXL1002).
 
