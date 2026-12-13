@@ -9,6 +9,7 @@ RISC-V firmware for the Caravel management core that controls the SenseEdge hard
 | `senseedge_fw.c` | Main firmware: GPIO init, weight loading, pipeline control, UART output |
 | `senseedge_regs.h` | Register map definitions matching `wb_interface.v` |
 | `nn_weights.h` | Pre-trained INT8 neural network weights (212 parameters) |
+| `reva/` | **Firmware for the taped-out Rev. A chip**: reads the FFT bins and runs features, network and alarm in software (the Rev. A network cannot be programmed). Use it on every board with a Rev. A part |
 | `esp32_bridge/` | ESP32-C3 firmware (ESP-IDF): Caravel UART (19200 8N1) to Wi-Fi TCP port 3333 and USB-Serial/JTAG, with Wi-Fi OTA. Builds for board v1.0 (UART pins swapped) or v1.1 |
 | `caravel_release_uart/` | Plan B for v1.0 boards: Caravel image that sets pads 5/6 to inputs so the ESP32 can be flashed over UART0 |
 

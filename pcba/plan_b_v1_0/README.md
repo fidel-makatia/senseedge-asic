@@ -100,14 +100,13 @@ After this, update the ESP32 only over Wi-Fi (`/update`, below). No wires are ne
 
 ## Step 2b: load the real Caravel firmware
 
-Same wiring and programmer as Step 1, with the Rev. A firmware image instead of `release_uart`.
+Same wiring and programmer as Step 1, with `firmware/reva/senseedge_reva_fw.c` (built with `-DREVA_FLAGS=REVA_SKIP_DC` for v1.0) instead of `release_uart`.
 
-**Warning about reflashing:** `firmware/senseedge_fw.c` calls `enableHkSpi(0)` and hands io1–io4 to
-the user project. After it runs, the housekeeping SPI no longer answers until the next reset, and the
-firmware disables it again within milliseconds of each reset. To reflash, power the board up with
-SW1 (Caravel reset) held, then program. That housekeeping SPI answers while reset is held is **not
-verified on hardware**. If it does not, load `release_uart` the same way first. Keep `enableHkSpi(0)`
-out of the Rev. A firmware until this is settled.
+**Reflashing:** the Rev. A firmware leaves the housekeeping SPI on for a few seconds after every
+reset (the banner prints `flash window open`), then turns it off. Pad 3 becomes the alarm output, and
+it is also the housekeeping CSB. Start the programmer within that window after a power-up or a press of
+SW1. `firmware/senseedge_fw.c` (Rev. B) turns the SPI off at once and must not be used on Rev. A
+silicon.
 
 ## Step 3: use the board
 
@@ -151,9 +150,10 @@ rebuild with `CONFIG_SE_CARAVEL_BAUD = f_clk / 1042`.
 
 ## What plan B does not fix
 
-- **The Rev. A Caravel firmware does not exist yet.** The firmware in `firmware/senseedge_fw.c` targets the
-  Rev. B RTL (hardware classifier, 53-word weight load). On Rev. A silicon the weight decoder reaches only 22
-  of 212 weights, so the classifier must run in management-core firmware. The DC fix (features from FFT bins
-  1–31, skipping bin 0) belongs in that firmware. It applies to v1.0 and v1.1 boards alike.
+- **Caravel firmware for Rev. A silicon** is `firmware/reva/senseedge_reva_fw.c` (see its README).
+  On a v1.0 board, build it with `-DREVA_FLAGS=REVA_SKIP_DC`, or send `z` at run time: v1.0
+  couples the accelerometer's static offset straight into the ADC. It keeps the housekeeping SPI
+  on for a few seconds after reset, so it can be reflashed by starting the programmer in that window.
+  Keep the ADC input within 1.65 V ± 0.825 V: Rev. A folds anything beyond that.
 - The inherited ESP32 footprint clearance violation and the unverified items in `pcba/PCB_AUDIT.md`
   (Caravel QFN-64 pinout, MIC5232 output capacitance, VBUS bulk capacitance, D1 polarity) apply to v1.0 too.

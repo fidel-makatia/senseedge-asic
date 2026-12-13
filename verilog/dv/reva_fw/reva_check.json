@@ -1,0 +1,80 @@
+{
+ "rtl": {
+  "windows": 254,
+  "mismatches": {
+   "capture": 0,
+   "bins": 0,
+   "hw_features": 0,
+   "overrun": 0
+  }
+ },
+ "firmware_exact": {
+  "1": 0,
+  "0": 0,
+  "2": 0
+ },
+ "rev_a_vs_rev_b": {
+  "mafaulda_d249": {
+   "windows": 343376,
+   "windows_with_wrap": 86688,
+   "all": {
+    "agree_keep_dc": 0.9421,
+    "agree_skip_dc": 0.8803,
+    "acc_rev_b": 0.7021,
+    "acc_keep_dc": 0.667,
+    "acc_skip_dc": 0.6633
+   },
+   "no_wrap": {
+    "agree_keep_dc": 0.9924,
+    "agree_skip_dc": 0.9096,
+    "acc_rev_b": 0.615,
+    "acc_keep_dc": 0.615,
+    "acc_skip_dc": 0.6099
+   },
+   "wrap": {
+    "agree_keep_dc": 0.7934,
+    "agree_skip_dc": 0.7936,
+    "acc_rev_b": 0.9601,
+    "acc_keep_dc": 0.821,
+    "acc_skip_dc": 0.8215
+   },
+   "half_swing": {
+    "windows_with_wrap": 19153,
+    "agree": 0.9874,
+    "acc_rev_b": 0.7021,
+    "acc_rev_a": 0.7023
+   }
+  },
+  "cwru_d249_g512": {
+   "windows": 14234,
+   "windows_with_wrap": 2267,
+   "all": {
+    "agree_keep_dc": 0.879,
+    "agree_skip_dc": 0.8487,
+    "acc_rev_b": 0.7152,
+    "acc_keep_dc": 0.6202,
+    "acc_skip_dc": 0.6138
+   },
+   "no_wrap": {
+    "agree_keep_dc": 0.9935,
+    "agree_skip_dc": 0.9575,
+    "acc_rev_b": 0.6938,
+    "acc_keep_dc": 0.6931,
+    "acc_skip_dc": 0.6855
+   },
+   "wrap": {
+    "agree_keep_dc": 0.2744,
+    "agree_skip_dc": 0.2748,
+    "acc_rev_b": 0.828,
+    "acc_keep_dc": 0.2356,
+    "acc_skip_dc": 0.2356
+   },
+   "half_swing": {
+    "windows_with_wrap": 495,
+    "agree": 0.9669,
+    "acc_rev_b": 0.7152,
+    "acc_rev_a": 0.6912
+   }
+  }
+ }
+}
