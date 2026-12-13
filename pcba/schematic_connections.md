@@ -1,5 +1,14 @@
 # SenseEdge PCB — Complete Schematic Connections v1.0
 
+> **Out of date — describes v1.0 and predates the layout in places.** The
+> authoritative design is `SenseEdge_AI.kicad_pcb` (v1.1). Known differences:
+> the layout's designators differ from several tables below; the UART is
+> mprj_io[6] (`ser_tx`) -> ESP32 RXD0 (pin 30) and ESP32 TXD0 (pin 31) ->
+> mprj_io[5] (`ser_rx`); the ADC input is AC-coupled (C22 1 uF, R12/R13
+> 100 kΩ bias); USB D+/D− go to ESP32 GPIO19/18; J4 is the housekeeping-SPI
+> header; JP1 replaces J3; SW2 is BOOT; R10/R11 pull up ESP32 GPIO8/GPIO2.
+> See `README.md` and `PCB_AUDIT.md`.
+
 ## U3 — Caravel ASIC (QFN-64)
 
 | Pin | Signal | Net | Connects To |

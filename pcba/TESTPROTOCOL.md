@@ -6,9 +6,12 @@ in order; do not proceed past a failed gate. Record every measurement in the
 results table at the end — those numbers feed the paper.
 
 Prerequisites: bench PSU with current limit, DMM, oscilloscope (≥100 MHz),
-USB-C cable, the ESP32 companion flashed with the UART bridge firmware, the
-management-core firmware image on the W25Q32 flash, and
-`ml/senseedge_weights.hex` (signed-int8 domain — see `ml/FIX_signed_input.md`).
+USB-C data cable, an FT232H-class USB–SPI adapter with the Caravel flash tools
+(`caravel_hkflash.py`), the ESP32 UART-bridge firmware, the management-core
+firmware image, and `ml/senseedge_weights.hex` (signed-int8 domain — see
+`ml/FIX_signed_input.md`). Board revision **v1.1** (silkscreen "v1.1"); a v1.0
+board needs the workarounds in `PCB_AUDIT.md` (UART pin swap in ESP32
+firmware; flash and ESP32 programmed before assembly).
 
 ---
 
@@ -17,16 +20,31 @@ management-core firmware image on the W25Q32 flash, and
 - [ ] DMM continuity: 3V3, 1V8, GND planes not shorted to each other.
 - [ ] Confirm **Y1 is the active 20 MHz oscillator** (`ECS-2520S33-200`),
       **not** a 2-pin crystal (see `PCB_AUDIT.md`, MUST-FIX #1).
-- [ ] Confirm the assembled accelerometer part and note its sensitivity.
+- [ ] Confirm the assembled accelerometer part (ADXL326BCPZ-RL7) and note its sensitivity.
+- [ ] Confirm **JP1 is bridged** (continuity U6 output to the 3V3 rail).
 
 ## Stage 1 — power rails (no ASIC activity)
 - [ ] Apply USB-C 5 V through a current-limited supply (limit 200 mA).
 - [ ] Measure **3.30 V ± 5 %** at the AP2112K-3.3 output and Caravel
       vdda/vddio/analog pins.
-- [ ] Measure **1.80 V ± 5 %** at the AP2112K-1.8 output and Caravel vccd.
+- [ ] Measure **1.80 V ± 5 %** at the MIC5232-1.8 (U5) output and Caravel vccd.
+- [ ] Measure the ADC input (J1 pin 2) at rest: **1.65 V ± 2 %** (R12/R13 bias,
+      AC-coupled accelerometer). A reading near the accelerometer's zero-g
+      level instead means C22 is shorted or R12/R13 are missing.
 - [ ] Record quiescent current. Expected: a few mA (LDO + leakage) before
       the clock runs. **Gate:** abort if either rail is out of range or
       inrush trips the limit.
+
+## Stage 1b — programming (first power-up)
+- [ ] **ESP32:** connect USB-C to a host; the ESP32-C3 USB-Serial/JTAG port
+      enumerates. Flash the UART-bridge firmware with `esptool.py --chip esp32c3`.
+      If it does not enumerate, hold SW2 (BOOT) while pressing reset / plugging in.
+- [ ] **Caravel flash:** connect the FT232H adapter to J4 (pin 1 = 3V3 sense,
+      2 = GND, 3 = SDI, 4 = SCK, 5 = SDO, 6 = CSB). Read the housekeeping
+      product ID, then write and verify the management-core image.
+- [ ] After the image has run once (it hands mprj_io[0:4] to the user
+      project), hold SW1 and confirm the housekeeping ID still reads over J4.
+      Record the result: it decides whether in-circuit reflashing works.
 
 ## Stage 2 — clock and reset
 - [ ] Scope the `clock` pin: **clean 20 MHz** CMOS square wave, full 3.3 V
