@@ -1,0 +1,50 @@
+menu "SenseEdge bridge"
+
+choice SE_BOARD
+    prompt "Node board revision"
+    default SE_BOARD_V1_1
+    help
+        Which SenseEdge node PCB this image runs on. The two revisions wire the
+        Caravel management UART to opposite ESP32-C3 pins.
+
+    config SE_BOARD_V1_0
+        bool "v1.0 (silkscreen 'SenseEdge'): Caravel ser_tx on GPIO21, ser_rx on GPIO20"
+    config SE_BOARD_V1_1
+        bool "v1.1 (silkscreen 'SenseEdge2'): Caravel ser_tx on GPIO20, ser_rx on GPIO21"
+endchoice
+
+config SE_CARAVEL_BAUD
+    int "Caravel UART baud rate"
+    default 19200
+    help
+        The Caravel management UART sends one bit per 100000/96 (about 1042)
+        core clocks. With the board's 20 MHz oscillator that is 19200 baud.
+
+config SE_TX_ARM_DELAY_MS
+    int "Fallback delay before driving the TX pin (ms, 0 = only on Caravel traffic)"
+    default 0
+    help
+        Caravel powers up with pad 5 (its ser_rx, our TX line) configured as an
+        OUTPUT; its firmware turns it into an input. The bridge therefore keeps
+        its TX pin high-impedance until the first byte arrives from Caravel
+        (proof that the firmware has configured its pads), or until this delay
+        expires if it is non-zero. GET /arm forces it.
+
+config SE_AP_SSID_PREFIX
+    string "Wi-Fi access point SSID prefix"
+    default "SenseEdge"
+
+config SE_AP_PASSWORD
+    string "Wi-Fi access point password (WPA2, at least 8 characters)"
+    default "senseedge2"
+
+config SE_AP_CHANNEL
+    int "Wi-Fi channel"
+    range 1 13
+    default 6
+
+config SE_TCP_PORT
+    int "TCP port of the raw UART bridge"
+    default 3333
+
+endmenu

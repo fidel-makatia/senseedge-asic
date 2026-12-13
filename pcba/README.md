@@ -12,6 +12,8 @@ either processor in circuit; see `PCB_AUDIT.md` for what changed and why.
 and **v1.1** (next to J4) on the top silkscreen; a v1.0 board reads
 **SenseEdge** and has no J4 header.
 
+**Already built a v1.0 board?** See [plan_b_v1_0/README.md](plan_b_v1_0/README.md): ESP32 bridge firmware with the UART swap done in software, Wi-Fi console and updates, and the bodge points for programming Caravel and the ESP32.
+
 `senseedge.kicad_sch` and `schematic_connections.md` predate the layout and
 are **not** in sync with it (the schematic still shows an ADXL1002).
 
